@@ -1,0 +1,247 @@
+/* --- Brand Identity Colors (From your Lovable Configuration) --- */
+:root {
+    --background: #121212;      /* oklch(0.14 0 0) */
+    --card: #1c1c1c;            /* oklch(0.18 0 0) */
+    --foreground: #f4f4f4;      /* oklch(0.96 0.01 90) */
+    --gold: #d4af37;            /* oklch(0.78 0.13 85) - Primary Accent */
+    --gold-soft: #e6ca65;       /* oklch(0.88 0.11 88) */
+    --border: rgba(255, 255, 255, 0.1);
+    
+    --font-serif: "Lora", serif;
+    --font-sans: "Nunito Sans", sans-serif;
+}
+
+/* --- Global Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--gold-soft);
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--foreground);
+    font-weight: 400;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--gold-soft);
+}
+
+.btn-nav {
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    transition: all 0.2s !important;
+}
+
+.btn-nav:hover {
+    background: var(--gold);
+    color: var(--background) !important;
+}
+
+/* --- Hero Section --- */
+.hero {
+    padding: 11rem 2rem 7rem 2rem;
+    text-align: center;
+    background: radial-gradient(circle at top, rgba(212, 175, 55, 0.08), transparent 60%);
+}
+
+.hero-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 3.2rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: #b3b3b3;
+    margin-bottom: 2.5rem;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-weight: 500;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--background);
+}
+
+.btn-primary:hover {
+    background: var(--gold-soft);
+    transform: translateY(-1px);
+}
+
+/* --- Product Collection Grid --- */
+.collection {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem 8rem 2rem;
+    text-align: center;
+}
+
+.collection h2 {
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: #a0a0a0;
+    margin-bottom: 4rem;
+    font-size: 1.05rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.card-img-container {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #252525;
+    overflow: hidden;
+}
+
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .card-img-container img {
+    transform: scale(1.04);
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: #b3b3b3;
+}
+
+/* --- Footer --- */
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 5rem 2rem;
+    text-align: center;
+    background: #0a0a0a;
+}
+
+.footer-container h3 {
+    margin-bottom: 1rem;
+}
+
+.footer-container p {
+    color: #8c8c8c;
+    font-size: 0.95rem;
+}
+
+.copyright {
+    margin-top: 3rem;
+    font-size: 0.8rem !important;
+    color: #555555 !important;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    .nav-links {
+        display: none; /* Keeps code lightweight for portfolio purposes */
+    }
+}
