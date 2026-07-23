@@ -195,6 +195,7 @@ h1, h2, h3 {
     object-fit: cover; /* This makes sure the image shrinks and fits cleanly inside the box without distorting */
     object-position: center; /* Centers the focus of the photo */
     transition: transform 0.5s ease;
+    cursor: zoom-in;
 }
 
 .product-card:hover .card-img-container img {
@@ -239,6 +240,79 @@ h1, h2, h3 {
     color: #555555 !important;
 }
 
+/* --- Lightbox --- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 2000;
+}
+
+.lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-image {
+    max-width: min(90vw, 1080px);
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    background: rgba(28, 28, 28, 0.72);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    border-color: rgba(212, 175, 55, 0.8);
+    background: rgba(48, 48, 48, 0.9);
+}
+
+.lightbox-close {
+    top: 1.25rem;
+    right: 1.25rem;
+    font-size: 2rem;
+    line-height: 1;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 999px;
+}
+
+.lightbox-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.lightbox-prev {
+    left: clamp(0.75rem, 3vw, 2rem);
+}
+
+.lightbox-next {
+    right: clamp(0.75rem, 3vw, 2rem);
+}
+
 /* --- Responsive Adjustments --- */
 @media (max-width: 768px) {
     .hero h1 {
@@ -246,5 +320,15 @@ h1, h2, h3 {
     }
     .nav-links {
         display: none; /* Keeps code lightweight for portfolio purposes */
+    }
+
+    .lightbox-image {
+        max-width: 94vw;
+        max-height: 78vh;
+    }
+
+    .lightbox-nav {
+        width: 2.7rem;
+        height: 2.7rem;
     }
 }
