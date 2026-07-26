@@ -221,6 +221,7 @@ h1, h2, h3 {
 
 .card-content {
     padding: 1.5rem;
+    text-align: center;
 }
 
 .card-content h3 {
