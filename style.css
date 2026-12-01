@@ -215,6 +215,10 @@ h1, h2, h3 {
     cursor: zoom-in;
 }
 
+.card-img-container img.new-product-image {
+    object-position: center 35%;
+}
+
 .product-card:hover .card-img-container img {
     transform: scale(1.04);
 }
